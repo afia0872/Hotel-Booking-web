@@ -1,6 +1,6 @@
 # 🏨 Hotel Booking Web Application
 
-![Hotel Booking App Screenshot](C:\Users\Hp\Desktop\springboot\src\main\resources\static\images\Screenshot (305).png)
+![Hotel Booking App Screenshot](/src/main/resources/static/images/Screenshot%20(305).png)
 
 
 A Spring Boot–based full-stack hotel reservation system designed for real-time booking, user management, and a smooth hotel search experience.
