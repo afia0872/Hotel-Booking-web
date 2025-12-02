@@ -1,0 +1,47 @@
+
+        /* Custom Font */
+        body { font-family: 'Inter', sans-serif; }
+
+        /* Custom styles for the social icons - translated from your CSS */
+        .social-icon-btn {
+            display: inline-flex; /* Use inline-flex for easy centering */
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            margin: 0 8px;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .facebook-icon { background-color: #3b5998; }
+        .google-icon { background-color: #db4437; }
+        .twitter-icon { background-color: #1da1f2; }
+
+        .social-icon-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0.9;
+        }
+
+        /* Responsive styling for the main container */
+        @media (max-width: 768px) {
+            .container-grid {
+                grid-template-columns: 1fr; /* Stack columns on mobile */
+            }
+            .info-section {
+                border-radius: 0 0 1rem 1rem !important; /* Adjust corner radius on mobile */
+            }
+            .form-section {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+
+
+
+

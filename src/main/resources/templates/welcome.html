@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome - Hotel Booking</title>
+
+    <link rel="stylesheet" href="/css/booking.css">  </head>
+<body>
+<header class="main-header">
+    <div class="logo"><img src="/images/tab-icon.png" alt="Achievers IT Logo"></div>
+    <nav class="navbar">
+        <a th:href="@{/welcome}">Home</a>
+        <a th:href="@{/reservations}">Your Reservations</a>
+        <a th:href="@{/book}">New Booking</a>
+        <a th:href="@{/about}">About Me</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="logout-btn">Sign Out</button>
+        </form>
+    </nav>
+</header>
+
+<section class="hero-header">
+    <div class="hero-overlay">
+        <h1>HOTEL RESERVATION</h1>
+        <p>Book Online Now !</p>
+        <div class="hero-buttons">
+            <a th:href="@{/book}" class="btn hero-btn">New Reservation</a>
+            <a th:href="@{/reservations}" class="btn hero-btn secondary">Your Reservations</a>
+        </div>
+    </div>
+
+</section>
+<section class="rooms-section">
+    <h2>Hotel Rooms and Suites</h2>
+    <div class="room-gallery">
+        <div class="room-card">
+            <img src="/images/rooms/single.jpg" alt="Single Room">
+            <h3>Single Room</h3>
+        </div>
+        <div class="room-card">
+            <img src="/images/rooms/double.jpg" alt="Double Room">
+            <h3>Double Room</h3>
+        </div>
+        <div class="room-card">
+            <img src="/images/rooms/family.jpg" alt="Family Room">
+            <h3>Family Room</h3>
+        </div>
+        <div class="room-card">
+            <img src="/images/rooms/suite.jpg" alt=" Suite">
+            <h3>Honeymoon Suite</h3>
+        </div>
+    </div>
+</section>
+
+<section class="facilities-section">
+    <h2>OUR FACILITIES AND SERVICES</h2>
+    <div class="facilities-grid">
+        <div class="facility-item">
+            <img src="/images/service/bell.png" alt="Room Service Icon"> <h3>Room Service</h3>
+            <p>Enjoy your stay with delicious and timely room service.</p>
+        </div>
+        <div class="facility-item">
+            <img src="/images/service/coffee.png" alt="Breakfast Icon"> <h3>Free Breakfast</h3>
+            <p>Enjoy free breakfast every morning.</p>
+        </div>
+        <div class="facility-item">
+            <img src="/images/service/car-front.jpg" alt="Parking Icon"> <h3>Free Parking</h3>
+            <p>No need to pay any charge for car parking.</p>
+        </div>
+        <div class="facility-item">
+            <img src="/images/service/spa.png" alt="Spa Icon"> <h3>Free Spa</h3>
+            <p>Relax and rejuvenate your body and soul.</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="review-section">
+    <h2>Hotel Review</h2> <div class="review-gallery">
+    <button class="gallery-arrow left">❮</button>
+    <div class="review-gallery">
+        <div class="review-image-wrapper active">
+            <img src="/images/slide/five.jpg" alt="Hotel Interior 1">
+        </div>
+        <div class="review-image-wrapper">
+            <img src="/images/slide/four.jpg" alt="Hotel Interior 2">
+        </div>
+        <div class="review-image-wrapper">
+            <img src="/images/slide/one.jpg" alt="Hotel Interior 3">
+        </div>
+        <div class="review-image-wrapper">
+            <img src="/images/slide/seven.jpg" alt="Hotel Interior 4">
+        </div>
+        <div class="review-image-wrapper">
+            <img src="/images/slide/six.jpg" alt="Hotel Interior 4">
+        </div>
+        <div class="review-image-wrapper">
+            <img src="/images/slide/three.jpg" alt="Hotel Interior 4">
+        </div>
+        <div class="review-image-wrapper">
+            <img src="/images/slide/two.jpg" alt="Hotel Interior 4">
+        </div>
+    </div>
+    <button class="gallery-arrow right">❯</button>
+</div>
+</section>
+
+<footer class="footer">
+    <div class="footer-section">
+        <h3>About Me</h3>
+        <p>Afia Fareen</p>
+    </div>
+    <div class="footer-section">
+        <h3>Social Links</h3>
+        <p><img src="/images/footer/github.png" alt="GitHub Icon" class="social-icon"><a href="https://github.com" target="_blank">GitHub Account</a></p>
+        <p><img src="/images/footer/linkedIn.png" alt="LinkedIn Icon" class="social-icon"><a href="https://linkedin.com/in/yourlinkedin" target="_blank">LinkedIn Account</a></p>
+        <p><img src="/images/footer/whatsApp.png" alt="WhatsApp Icon" class="social-icon"><a href="https://WhatsApp.com" target="_blank">WhatsApp Account</a></p>
+        <p><img src="/images/footer/facebook.png" alt="Facebook  Icon" class="social-icon"><a href="https://Facebook .com/yourFacebook " target="_blank">Facebook  Account</a></p>
+    </div>
+    <div class="footer-section">
+        <h3><img src="/images/footer/smartphone.png" alt="smartphone Icon" class="social-icon">Contact</h3>
+        <p><img src="/images/footer/location.png" alt="GitHub Icon" class="social-icon">India</p>
+    </div>
+</footer>
+<div class="copyright">
+    Copyright ©2025 All rights reserved | Developed By: Afia Fareen | Hotel Reservation
+</div>
+
+
+<script src="/js/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Reservation</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font for a clean look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4f46e5',
+                        'primary-dark': '#4338ca',
+                        'secondary': '#f97316',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+<section class="w-full max-w-lg bg-white p-8 rounded-xl shadow-2xl border border-gray-100">
+    <h2 class="text-3xl font-extrabold text-primary mb-6 text-center">Hotel Booking</h2>
+
+    <div class="booking-form-container">
+        <h3 class="text-xl font-semibold text-gray-700 mb-4 border-b pb-2">Booking Form</h3>
+
+        <!-- Form: Note the th:action and th:object remain for Thymeleaf processing -->
+        <form id="bookingForm" th:action="@{/book}" th:object="${reservation}" method="post" class="space-y-5">
+
+            <!-- Room Type -->
+            <div class="form-group">
+                <label for="roomType" class="block text-sm font-medium text-gray-600 mb-1">Room/Suite Type:</label>
+                <select id="roomType" th:field="*{roomType}" required
+                        class="w-full p-2 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-150 ease-in-out">
+                    <option value="Single Deluxe">Single Deluxe ($100)</option>
+                    <option value="Double Deluxe">Double Deluxe ($180)</option>
+                    <option value="Family Suite">Family Suite ($300)</option>
+                    <option value="Honeymoon Suite">Honeymoon Suite ($450)</option>
+                </select>
+            </div>
+
+            <!-- Stay Period -->
+            <div class="form-group">
+                <label for="stayPeriod" class="block text-sm font-medium text-gray-600 mb-1">Period of Stay (nights):</label>
+                <input type="number" id="stayPeriod" th:field="*{stayPeriod}" min="1" value="1" required
+                       class="w-full p-2 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-150 ease-in-out">
+            </div>
+
+            <!-- Number of Persons -->
+            <div class="form-group">
+                <label for="numPersons" class="block text-sm font-medium text-gray-600 mb-1">Number of persons:</label>
+                <input type="number" id="numPersons" th:field="*{numPersons}" min="1" value="1" required
+                       class="w-full p-2 border border-gray-300 rounded-lg rounded-lg focus:ring-primary focus:border-primary transition duration-150 ease-in-out">
+            </div>
+
+            <!-- Number of Children -->
+            <div class="form-group">
+                <label for="numChildren" class="block text-sm font-medium text-gray-600 mb-1">Number of children:</label>
+                <input type="number" id="numChildren" th:field="*{numChildren}" min="0" value="0" required
+                       class="w-full p-2 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-150 ease-in-out">
+            </div>
+
+            <!-- Open Buffet -->
+            <div class="form-group">
+                <label for="openBuffet" class="block text-sm font-medium text-gray-600 mb-1">Restaurant Open Buffet (+$40/night):</label>
+                <select id="openBuffet" th:field="*{openBuffet}" required
+                        class="w-full p-2 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-150 ease-in-out">
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <!-- Arrival Date (Fix implemented via JS in script block) -->
+            <div class="form-group">
+                <label for="arrivalDate" class="block text-sm font-medium text-gray-600 mb-1">Arrival Date:</label>
+                <input type="date" id="arrivalDate" th:field="*{arrivalDate}" required
+                       class="w-full p-2 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-150 ease-in-out">
+            </div>
+
+            <!-- Total Amount Display -->
+            <div class="mt-6 p-4 bg-primary/10 border border-primary/20 rounded-lg text-center">
+                <p class="text-lg font-bold text-gray-800">
+                    Estimated Total Price: <span id="totalPriceDisplay" class="text-primary-dark">Calculating...</span>
+                </p>
+                <p class="text-xs text-gray-500 mt-1">
+                    (Excluding taxes and final charges. Price updates as you select options.)
+                </p>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn w-full py-3 bg-secondary hover:bg-orange-600 text-white font-semibold rounded-lg shadow-md transition duration-200">
+                Submit Reservation
+            </button>
+        </form>
+    </div>
+</section>
+
+<script>
+    // === 1. Price Definitions ===
+    const ROOM_RATES = {
+        'Single Deluxe': 100.00,
+        'Double Deluxe': 180.00,
+        'Family Suite': 300.00,
+        'Honeymoon Suite': 450.00
+    };
+    const BUFFET_RATE_PER_NIGHT = 40.00;
+
+    // === 2. Date Fix: Set Minimum Date to Today ===
+    const arrivalDateInput = document.getElementById('arrivalDate');
+
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    // Month is 0-indexed, so add 1 and pad with 0
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    // Day is 1-indexed, pad with 0
+    const dd = String(today.getDate()).padStart(2, '0');
+
+    const minDate = `${yyyy}-${mm}-${dd}`;
+    arrivalDateInput.min = minDate;
+
+    // Ensure the input has a value if it's currently empty after setting the min date
+    if (!arrivalDateInput.value) {
+        arrivalDateInput.value = minDate;
+    }
+
+    // === 3. Dynamic Price Calculation Logic ===
+    const form = document.getElementById('bookingForm');
+    const totalPriceDisplay = document.getElementById('totalPriceDisplay');
+
+    function calculateTotalPrice() {
+        // Get values from form inputs
+        const roomType = document.getElementById('roomType').value;
+        const stayPeriod = parseInt(document.getElementById('stayPeriod').value) || 1;
+        const openBuffet = document.getElementById('openBuffet').value;
+
+        // 1. Calculate Room Cost
+        const roomRate = ROOM_RATES[roomType] || 0;
+        let totalCost = roomRate * stayPeriod;
+
+        // 2. Add Buffet Cost (if selected)
+        if (openBuffet === 'Yes') {
+            totalCost += BUFFET_RATE_PER_NIGHT * stayPeriod;
+        }
+
+        // 3. Update the display element
+        const formattedTotal = totalCost.toLocaleString('en-US', {
+            style: 'currency',
+            currency: 'USD',
+            minimumFractionDigits: 2
+        });
+
+        totalPriceDisplay.textContent = formattedTotal;
+    }
+
+    // === 4. Event Listeners ===
+    // Listen to changes on the relevant form elements
+    ['roomType', 'stayPeriod', 'openBuffet'].forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.addEventListener('change', calculateTotalPrice);
+            element.addEventListener('input', calculateTotalPrice); // For immediate update on number input
+        }
+    });
+
+    // Run calculation once on page load to display initial total
+    window.onload = calculateTotalPrice;
+
+</script>
+</body>
+</html>

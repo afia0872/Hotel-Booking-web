@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Reservations</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/booking.css">
+    <link rel="stylesheet" href="/css/reservations.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Achievers IT</div>
+    <nav class="navbar">
+        <a th:href="@{/welcome}">Home</a>
+        <a th:href="@{/reservations}">Your Reservations</a>
+        <a th:href="@{/book}">New Booking</a>
+        <a href="#">About Me</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="logout-btn">Sign Out</button>
+        </form>
+    </nav>
+</header>
+
+<div class="page-hero">
+    <div class="hero-overlay">
+        <h1>YOUR RESERVATIONS</h1>
+        <p>View and manage your hotel bookings.</p>
+        <a th:href="@{/book}" class="btn page-hero-btn">New Reservation</a>
+        <a th:href="@{/welcome}" class="btn page-hero-btn secondary">Back Home</a>
+    </div>
+</div>
+
+<section class="reservations-list-section">
+    <h2>Your Bookings</h2>
+    <div class="table-container">
+        <table class="reservations-table">
+            <thead>
+            <tr>
+                <th>Reservation ID</th>
+                <th>Room Type</th>
+                <th>Persons</th>
+                <th>Children</th>
+                <th>Breakfast</th>
+                <th>Stay Period</th>
+                <th>Arrival Date</th>
+                <th>Total Price</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>1</td>
+                <td>Single Standard</td>
+                <td>2</td>
+                <td>0</td>
+                <td>Yes</td>
+                <td>4 days</td>
+                <td>2025-02-26</td>
+                <td>$1780</td>
+                <td>
+                    <a href="#" class="btn btn-update">Update</a>
+                    <a href="#" class="btn btn-delete">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-section">
+        <h3>About Me</h3>
+        <p>Afia F</p>
+    </div>
+    <div class="footer-section">
+        <h3>Social Links</h3>
+        <p><a href="https://github.com/yourgithub" target="_blank">GitHub Account</a></p>
+        <p><a href="https://linkedin.com/in/yourlinkedin" target="_blank">LinkedIn Account</a></p>
+    </div>
+    <div class="footer-section">
+        <h3>Contact</h3>
+        <p>India</p>
+    </div>
+</footer>
+<div class="copyright">
+    Copyright ©2025 All rights reserved | Developed By: Afia F | Hotel Reservation
+</div>
+
+</body>
+</html>
